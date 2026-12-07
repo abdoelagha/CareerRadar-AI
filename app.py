@@ -11,6 +11,7 @@ from pathlib import Path
 from database.db import init_db, save_analysis,get_recent_analyses,get_analysis
 
 import gradio as gr
+print("STARTING APP.PY...", flush=True)
 # =========================================================# 1. CONFIGURATION# =========================================================
 BASE_DIR = Path(__file__).resolve().parent
 
