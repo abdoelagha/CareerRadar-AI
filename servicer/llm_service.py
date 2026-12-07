@@ -1,4 +1,5 @@
 
+import os
 from pathlib import Path
 from dotenv import dotenv_values
 from groq import Groq
@@ -7,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 ENV_PATH = BASE_DIR / ".env"
 
 env_data = dotenv_values(ENV_PATH)
-api_key = env_data.get("GROQ_API_KEY")
+api_key = os.getenv("GROQ_API_KEY") or env_data.get("GROQ_API_KEY")
 
 if not api_key:
     raise ValueError("Groq API key is missing")
