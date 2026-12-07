@@ -1314,12 +1314,16 @@ with gr.Blocks(title="CareerRadar AI") as demo:
 
 init_db()
 
-if __name__ == "_main_":
-
-    demo.launch(
-        css=CSS,
-        server_name="0.0.0.0",
-        server_port=int(os.environ.get("PORT", 8080))
-    )
+if __name__ == "__main__":
+    try:
+        print("BEFORE LAUNCH", flush=True)
+        demo.launch(
+            css=CSS,
+            server_name="0.0.0.0",
+            server_port=int(os.environ.get("PORT", 8080)),
+        )
+    except Exception:
+        traceback.print_exc(file=sys.stdout)
+        sys.stdout.flush()
 
 
