@@ -908,7 +908,7 @@ def navigate(page):
     names = ["dashboard", "analysis", "roadmap", "results", "history", "chat"]
     return tuple(gr.update(visible=(page == name)) for name in names)
 # =========================================================# 7. CSS# =========================================================
-CSS = """
+CSS = r"""
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 
@@ -1062,7 +1062,7 @@ def show_selected_analysis(analysis_id):
 
         return None
 # =========================================================# 8. GRADIO APP# =========================================================
-with gr.Blocks(css=CSS, title="CareerRadar AI") as demo:
+with gr.Blocks(title="CareerRadar AI") as demo:
 
     chat_session_id = gr.State(value=None)
 
