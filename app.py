@@ -9,7 +9,7 @@ import traceback
 from pathlib import Path
 
 from database.db import init_db, save_analysis,get_recent_analyses,get_analysis
-
+import os
 import gradio as gr
 print("STARTING APP.PY...", flush=True)
 # =========================================================# 1. CONFIGURATION# =========================================================
@@ -1315,7 +1315,6 @@ with gr.Blocks(title="CareerRadar AI") as demo:
 init_db()
 
 if __name__ == "_main_":
-    import os
 
     demo.launch(
         css=CSS,
