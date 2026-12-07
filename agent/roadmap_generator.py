@@ -2,14 +2,14 @@
 import json
 import re
 from pathlib import Path
-
+import os
 from dotenv import dotenv_values
 from groq import Groq
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 env_data = dotenv_values(BASE_DIR / ".env")
-api_key = env_data.get("GROQ_API_KEY")
+api_key = os.getenv("GROQ_API_KEY") or env_data.get("GROQ_API_KEY")
 
 if not api_key:
     raise ValueError("GROQ_API_KEY not found in .env file")
